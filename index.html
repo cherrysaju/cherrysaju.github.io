@@ -1416,7 +1416,7 @@
       '<p class="r-line"><b>오늘은</b><span>' + mood + "</span></p>" +
       '<p class="r-line"><b>행운 컬러</b><span>' + color + "</span></p>" +
       '<p class="r-line"><b>조언</b><span>' + tip + "</span></p>" +
-      ctaHtml("오늘 기운을 원국으로 정확히 보고 싶다면 — 2027 정밀 리포트") + "</div>";
+      ctaHtml() + "</div>";
   }
   var yyear = $("#yyear");
   if (yyear) yyear.addEventListener("input", function () {
@@ -1462,7 +1462,7 @@
       '<p class="r-title">궁합 ' + r.score + "점</p>" +
       '<div class="score-wrap"><div class="score-bar"><i style="width:' + r.score + '%"></i></div><span class="score-num">' + r.score + "</span></div>" +
       '<p class="r-line"><b>관계</b><span>' + r.note + "</span></p>" +
-      ctaHtml("두 사람 원국으로 보는 정밀 궁합 리포트 보기") + "</div>";
+      ctaHtml() + "</div>";
   }
   function tryLove() {
     if (za.value !== "" && zb.value !== "") renderLove(Number(za.value), Number(zb.value));
@@ -1503,7 +1503,7 @@
       '<p class="r-line" style="margin-top:12px"><b>강한 기운</b><span>' + strong + " — " + total + "개의 숫자 중 가장 많은 결</span></p>" +
       '<p class="r-line"><b>보태면</b><span>' + weak + " — 부족한 기운을 생활에서 채워 보세요.</span></p>" +
       '<p class="r-line"><b>안내</b><span>재미로 보는 번호입니다. 당첨을 보장하지 않아요 :)</span></p>' +
-      ctaHtml("2027년, 내게 오는 재물운을 원국으로 보기") + "</div>";
+      ctaHtml() + "</div>";
   }
   var b8 = $("#birth8");
   if (b8) b8.addEventListener("input", function () {
