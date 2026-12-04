@@ -16,5 +16,21 @@
   <iframe id="m" src="/index.html?frame=m" title="mobile 390x844"></iframe>
   <iframe id="d" src="/index.html?frame=d" title="desktop 1440x900"></iframe>
 </div>
+<script>
+  function clean(win) {
+    try {
+      var doc = win.document, st = doc.createElement("style"), html = doc.documentElement;
+      st.textContent = "::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}html{scrollbar-width:none!important;-ms-overflow-style:none!important}body{padding-right:0!important}";
+      doc.head.appendChild(st);
+      html.style.overflow = "hidden";
+      doc.body.style.overflow = "hidden";
+    } catch (e) {}
+  }
+  ["m", "d"].forEach(function (id) {
+    var f = document.getElementById(id);
+    f.addEventListener("load", function () { clean(f.contentWindow); });
+    try { if (f.contentDocument && f.contentDocument.readyState === "complete") clean(f.contentWindow); } catch (e) {}
+  });
+</script>
 </body>
 </html>
