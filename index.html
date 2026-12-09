@@ -332,6 +332,25 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
 .done-amt{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:10px 12px;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:10.5px;color:var(--ink-3)}
 .done-amt b{font-size:15px;font-weight:800;color:#fff;letter-spacing:-0.02em}
 
+/* report preview */
+.pv-wrap{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:15px -20px 0;padding:3px 20px 6px;scrollbar-width:none}
+.pv-wrap::-webkit-scrollbar{display:none}
+.pv-card{position:relative;display:block;flex:0 0 68%;scroll-snap-align:center;border-radius:15px;overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 20px 40px -24px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.2)}
+.pv-card img{display:block;width:100%;height:auto}
+.pv-tag{position:absolute;left:9px;top:9px;font-size:9px;font-weight:700;letter-spacing:.02em;color:#3B2F1E;background:rgba(255,255,255,.9);border-radius:5px;padding:3px 7px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.pv-cap{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:10px;color:var(--ink-2);letter-spacing:-0.01em}
+.pv-cap i{font-style:normal;color:var(--lav)}
+.pv-hint{font-size:9.5px;color:var(--ink-3);flex:none}
+.pv-note{font-size:9.5px;line-height:1.65;color:var(--ink-3);margin-top:7px;letter-spacing:-0.01em}
+
+/* policy / trust */
+.pol{margin-top:13px;padding:13px 14px;border-radius:16px;background:linear-gradient(158deg,rgba(255,255,255,.075),rgba(255,255,255,.028));border:1px solid rgba(255,255,255,.1)}
+.pol p{font-size:10.5px;line-height:1.72;color:var(--ink-2);letter-spacing:-0.01em}
+.pol p+p{margin-top:6px}
+.pol b{color:rgba(245,242,251,.92);font-weight:600}
+.pol a{color:var(--rose);text-decoration:underline;text-underline-offset:2px}
+.submit-warn{display:none;margin-top:10px;padding:10px 12px;border-radius:11px;font-size:11px;line-height:1.65;letter-spacing:-0.01em;color:#FFD3E0;background:rgba(247,191,212,.1);border:1px solid rgba(247,191,212,.3)}
+
 /* faq */
 .faq{margin-top:6px;border-top:1px solid rgba(255,255,255,.08)}
 .faq details{border-bottom:1px solid rgba(255,255,255,.08)}
@@ -341,6 +360,8 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
 .faq summary:after{content:"+";position:absolute;right:2px;top:13px;font-size:13px;color:var(--lav);font-weight:300}
 .faq details[open] summary:after{content:"−"}
 .faq .ans{font-size:11.5px;color:var(--ink-2);line-height:1.85;padding:0 8px 15px 0}
+.faq .ans p+p{margin-top:6px}
+.faq .ans b{color:rgba(245,242,251,.92);font-weight:600}
 
 /* footer */
 .ft{margin-top:34px;padding:24px 0 calc(86px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.08)}
@@ -348,6 +369,8 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
 .ft .tag{font-size:11.5px;color:var(--ink-2);line-height:1.7;margin-top:10px}
 .ft .links{display:flex;gap:12px;margin-top:14px;font-size:10.5px;color:var(--ink-3);flex-wrap:wrap}
 .ft .disc{font-size:9.5px;color:rgba(245,242,251,.32);line-height:1.7;margin-top:14px}
+.ft .contact{font-size:10.5px;color:var(--ink-2);margin-top:11px;letter-spacing:-0.01em}
+.ft .contact a{color:var(--rose);text-decoration:underline;text-underline-offset:2px}
 .ft .cp{font-size:9.5px;color:rgba(245,242,251,.28);margin-top:8px}
 
 /* sticky bar */
@@ -408,7 +431,7 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
 
     <span class="badge">
       <svg viewBox="0 0 24 24" fill="none" stroke="#F7BFD4" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5l1.7 4.8 4.8 1.7-4.8 1.7L12 16.5l-1.7-4.8L5.5 10l4.8-1.7z"/></svg>
-      <b>~12/25</b> 오픈특가
+      <b>~2026.12.25</b> 오픈특가
     </span>
 
     <h1>2027년의 흐름을<br><span class="g">가장 먼저 만나는 밤</span></h1>
@@ -533,7 +556,7 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
   <section class="sec" id="reports">
     <p class="kicker"><i></i>Reports</p>
     <h2>필요한 만큼만, 열 가지</h2>
-    <p class="sub">12/25까지 크리스마스 오픈특가 가격입니다. 눌러서 신청서에 담아 보세요.</p>
+    <p class="sub">~2026.12.25 크리스마스 오픈특가 가격입니다. 아래 1,100원은 오픈 기념 체험 특가(정가 9,900원)예요. 눌러서 신청서에 담아 보세요.</p>
     <div class="reps" id="rep-list">
       <button class="rep" type="button" data-rep="2027 신년운세 (9쪽) · 1,100원">
         <span class="tag">BEST</span><span class="tt"><b>2027 정미년 신년운세</b><span>A4 PDF · 9쪽</span></span><span class="pr"><s>9,900</s><b>1,100원</b></span><span class="add" aria-hidden="true">+</span>
@@ -566,6 +589,30 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
         <span class="tag">가족</span><span class="tt"><b>2027 우리 가족 신년운세</b><span>A4 PDF · 최대 4인</span></span><span class="pr"><s>29,900</s><b>3,900원</b></span><span class="add" aria-hidden="true">+</span>
       </button>
     </div>
+  </section>
+
+  <!-- ================= 리포트 미리보기 ================= -->
+  <section class="sec" id="preview">
+    <p class="kicker"><i></i>Preview</p>
+    <h2>실제 받아 보시는<br>리포트 그대로</h2>
+    <p class="sub">2027 신년운세 9쪽 가운데 표지·원국·월별 흐름입니다. 가명(김체리)으로 만든 샘플 PDF를 그대로 캡처했어요.</p>
+
+    <div class="pv-wrap">
+      <a class="pv-card" href="preview/2027-cover.webp" target="_blank" rel="noopener">
+        <span class="pv-tag">01 표지</span>
+        <img src="preview/2027-cover.webp" alt="체리사주 2027 신년운세 리포트 표지 (가명 샘플)" width="800" height="1131" loading="lazy" decoding="async">
+      </a>
+      <a class="pv-card" href="preview/2027-wonguk.webp" target="_blank" rel="noopener">
+        <span class="pv-tag">02 사주 원국</span>
+        <img src="preview/2027-wonguk.webp" alt="체리사주 사주 원국·오행 균형 페이지 (가명 샘플)" width="800" height="1131" loading="lazy" decoding="async">
+      </a>
+      <a class="pv-card" href="preview/2027-monthly.webp" target="_blank" rel="noopener">
+        <span class="pv-tag">08 월별 흐름</span>
+        <img src="preview/2027-monthly.webp" alt="체리사주 2027년 열두 달 흐름 페이지 (가명 샘플)" width="800" height="1131" loading="lazy" decoding="async">
+      </a>
+    </div>
+    <p class="pv-cap"><span>옆으로 넘겨 보세요 <i>→</i></span><span class="pv-hint">2027 신년운세 · A4 9쪽</span></p>
+    <p class="pv-note">미리보기는 가명으로 만든 샘플이라, 실제 신청하신 분의 리포트와 내용은 달라집니다. (같은 구성·같은 디자인 · 총 9쪽)</p>
   </section>
 
   <section class="quote">
@@ -746,7 +793,7 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
       <div id="form-head">
         <h3>사주 리포트 신청서</h3>
         <p class="sub">작성해 주시면 입금 확인 후 24시간 안에 PDF로 보내 드려요.</p>
-        <p class="deal-note">🎄 크리스마스 오픈 이벤트 <span>(~12/25까지)</span><br>아래 금액이 이벤트 할인가이고, 정가는 취소선으로 표시했습니다.</p>
+        <p class="deal-note">🎄 크리스마스 오픈 이벤트 <span>(~2026.12.25까지)</span><br>1,100원은 오픈 기념 체험 특가입니다. 아래 금액이 이벤트 할인가이고, 정가는 취소선으로 표시했습니다.</p>
       </div>
 
       <iframe name="hidden_iframe" id="hidden_iframe" style="display:none" title="제출 처리"></iframe>
@@ -853,6 +900,7 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
         <button class="btn btn-main" type="submit">신청 완료하기
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
         </button>
+        <p class="submit-warn" id="submit-warn" role="alert"></p>
       </form>
 
       <div class="done" id="done-box" aria-live="polite">
@@ -881,23 +929,58 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
       <details><summary>‘1:1 맞춤 코멘트’는 어떻게 다른가요?</summary><div class="ans">같은 리포트라도 질문에 따라 읽는 지점이 달라집니다. 신청서에 이직 시기, 연애·결혼, 둘째 계획처럼 지금 마음에 걸린 것을 적어 주시면, 원국에서 그 질문에 해당하는 자리를 찾아 별도의 코멘트로 답해 드립니다.</div></details>
       <details><summary>언제 받을 수 있나요?</summary><div class="ans">입금 확인 후 24시간 이내에 신청서에 적어 주신 이메일로 PDF를 보내 드립니다. 보통은 그보다 훨씬 빨리 도착합니다.</div></details>
       <details><summary>음력 생일인데 어떻게 적나요?</summary><div class="ans">“1995-05-12 음력”처럼 양력·음력을 함께 적어 주세요. 윤달이면 ‘윤달’이라고 표시해 주시면 됩니다.</div></details>
-      <details><summary>여러 개를 함께 받을 수 있나요?</summary><div class="ans">네. 신청서에서 원하시는 리포트를 여러 개 고르시면 합계가 자동으로 계산됩니다. 예를 들어 신년운세와 아기 사주를 함께 받으시면 2,200원, 아기 사주 + 부부 궁합 세트는 3,500원, 가족 패키지는 최대 4인 기준 3,900원입니다. 모두 크리스마스 오픈 이벤트(~12/25) 가격입니다.</div></details>
-      <details><summary>취소하거나 환불받을 수 있나요?</summary><div class="ans">제작을 시작하기 전까지는 언제든 취소하고 전액 환불받으실 수 있습니다. 신청서에 남겨 주신 이메일로 알려 주세요.</div></details>
+      <details><summary>여러 개를 함께 받을 수 있나요?</summary><div class="ans">네. 신청서에서 원하시는 리포트를 여러 개 고르시면 합계가 자동으로 계산됩니다. 예를 들어 신년운세와 아기 사주를 함께 받으시면 2,200원, 아기 사주 + 부부 궁합 세트는 3,500원, 가족 패키지는 최대 4인 기준 3,900원입니다. 모두 크리스마스 오픈 이벤트(~2026.12.25) 가격입니다.</div></details>
+      <details><summary>취소하거나 환불받을 수 있나요?</summary><div class="ans">리포트 제작을 시작하기 전에는 언제든 취소하고 전액 환불받으실 수 있습니다. 제작이 시작된 뒤에는 진행 단계에 따라 협의해 드리고, 발송이 끝난 뒤에는 디지털 콘텐츠라 환불이 어렵습니다. 다만 내용이 잘못되었거나 다른 분의 리포트가 갔다면 다시 써서 보내 드리거나 전액 환불해 드립니다. 아래 ‘개인정보·환불 안내’에 자세히 적어 두었어요.</div></details>
       <details><summary>사주를 믿어야 하나요?</summary><div class="ans">미래를 정해 두는 표가 아닙니다. 태어난 날의 기운을 상징으로 읽어, 한 해를 조금 덜 놀라고 조금 더 기다려 줄 수 있게 돕는 참고 자료입니다.</div></details>
+    </div>
+  </section>
+
+  <!-- ================= 개인정보 · 환불 ================= -->
+  <section class="sec" id="policy">
+    <p class="kicker"><i></i>Trust</p>
+    <h2>개인정보와 환불,<br>미리 알려 드립니다</h2>
+    <p class="sub">신청 전에 한 번만 읽어 주세요. 궁금한 점은 아래 메일로 물어보시면 됩니다.</p>
+
+    <div class="pol">
+      <p><b>문의</b> · <a href="mailto:s950321j@naver.com">s950321j@naver.com</a></p>
+      <p>메일은 24시간 안에 확인하고 답장 드립니다. 입금·환불 문의도 같은 주소로 받습니다.</p>
+    </div>
+
+    <div class="faq" style="margin-top:14px">
+      <details><summary>개인정보 수집·이용 안내</summary><div class="ans">
+        <p><b>받는 정보</b> — 리포트 주인공 성함(가명·닉네임 가능), 성별, 생년월일과 양·음력, 태어난 시간, 받으실 이메일, 입금자명, ‘특별히 궁금한 점’(선택).</p>
+        <p><b>쓰는 목적</b> — 사주 리포트 제작과 이메일 발송, 입금 확인과 문의 응대. 이 목적 밖으로는 쓰지 않습니다.</p>
+        <p><b>보관과 파기</b> — 리포트를 보낸 뒤 6개월 동안 보관하고, 기간이 지나면 지체 없이 파기합니다(구글폼 응답·구글시트 포함). 그 전에 지워 드리길 원하시면 s950321j@naver.com 으로 알려 주세요. 바로 삭제해 드립니다.</p>
+        <p><b>제3자 제공</b> — 하지 않습니다. 신청서는 구글 폼(Google)에 저장되고, 제작·발송을 위해서만 열람합니다.</p>
+        <p><b>동의를 거부하실 수 있어요</b> — 다만 이 정보가 없으면 사주 리포트를 만들 수 없어 신청이 어렵습니다.</p>
+      </div></details>
+
+      <details><summary>취소·환불 기준</summary><div class="ans">
+        <p><b>제작 시작 전</b> — 언제든 취소, 전액 환불. 입금 확인 후 24시간 안에 제작을 시작합니다.</p>
+        <p><b>제작 중</b> — 이미 만든 부분을 빼고 남은 금액을 돌려드립니다. 진행 상황은 메일로 알려 드립니다.</p>
+        <p><b>발송 후</b> — PDF는 디지털 콘텐츠라 환불이 어렵습니다. 다만 내용이 잘못되었거나 다른 분의 리포트가 갔다면 다시 써서 보내 드리거나 전액 환불해 드립니다.</p>
+        <p><b>환불 요청 방법</b> — s950321j@naver.com 으로 성함·입금자명·입금일을 적어 보내 주세요. 확인되는 대로 3영업일 안에 돌려드립니다.</p>
+      </div></details>
+
+      <details><summary>이런 점도 미리 알려 드려요</summary><div class="ans">
+        <p>리포트는 전통 명리학의 절기·간지 계산으로 쓴 상징 해석이며, 의료·법률·투자 판단의 근거가 아닙니다.</p>
+        <p>입금 확인 후 24시간 안에 PDF를 보내 드리고, 보통은 그보다 훨씬 빠릅니다. 태어난 시간을 모르시면 시주를 뺀 세 기둥으로 읽고 그 점을 리포트에 적어 드립니다.</p>
+      </div></details>
     </div>
   </section>
 
   <footer class="ft">
     <a class="brand" href="#top"><b>체리사주</b></a>
     <p class="tag">2027 신년운세 · 우리 아기 · 평생 종합 · 부부 궁합<br>출산 택일 · 결혼 택일 · 반려동물 · 가족 패키지</p>
-    <div class="links"><a href="#free">무료 체험</a><a href="#reports">리포트 10종</a><a href="#order">신청·입금</a><a href="https://www.instagram.com/" target="_blank" rel="noopener">인스타그램</a></div>
+    <div class="links"><a href="#free">무료 체험</a><a href="#reports">리포트 10종</a><a href="#preview">리포트 미리보기</a><a href="#order">신청·입금</a><a href="#policy">개인정보·환불</a><a href="https://www.instagram.com/" target="_blank" rel="noopener">인스타그램</a></div>
+    <p class="contact">문의 <a href="mailto:s950321j@naver.com">s950321j@naver.com</a></p>
     <p class="disc">이 리포트는 전통 명리학의 절기·간지 체계로 계산한 상징 해석이며, 의료·법률·투자에 대한 조언이 아닙니다.</p>
     <p class="cp">© 2026 CHERRY SAJU</p>
   </footer>
 </div>
 
 <div class="sticky" id="sticky">
-  <div class="s-price">🎄 ~12/25 오픈특가<b>1,100원~</b></div>
+  <div class="s-price">🎄 ~2026.12.25 오픈특가<b>1,100원~</b></div>
   <a class="btn btn-main" href="#order-form">신청하기</a>
 </div>
 
@@ -1243,9 +1326,12 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
       showToast("복사가 안 되면 길게 눌러 복사해 주세요");
     });
   }
-  ["#copy-btn", "#copy-btn-2"].forEach(function (sel) {
-    var b = $(sel);
-    if (b) b.addEventListener("click", copyAccount);
+  /* 접수 완료 카드는 제출이 확인된 뒤에 DOM에 들어오므로, 복사 버튼은 문서 단위로 받는다 */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("#copy-btn, #copy-btn-2");
+    if (!b) return;
+    e.preventDefault();
+    copyAccount();
   });
 
   /* ---------------- 앱 열기 (토스 / 카카오뱅크) ---------------- */
@@ -1275,32 +1361,106 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
     });
     openScheme(isToss ? "supertoss://" : "kakaobank://");
   }
-  ["#btn-toss", "[data-app=toss]"].forEach(function (s) {
+  ["#btn-toss"].forEach(function (s) {
     var b = $(s); if (b) b.addEventListener("click", function () { openBankApp("toss"); });
   });
-  ["#btn-kbank", "[data-app=kbank]"].forEach(function (s) {
+  ["#btn-kbank"].forEach(function (s) {
     var b = $(s); if (b) b.addEventListener("click", function () { openBankApp("kbank"); });
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-app]");
+    if (!b) return;
+    e.preventDefault();
+    openBankApp(b.getAttribute("data-app"));
   });
 
   /* ---------------- 제출 ---------------- */
   var form = $("#saju-form"), doneBox = $("#done-box");
+  /* 접수 완료 문구는 실제 전송이 확인된 뒤에만 화면·DOM에 넣는다 */
+  var doneHTML = doneBox ? doneBox.innerHTML : "";
+  if (doneBox) { doneBox.innerHTML = ""; doneBox.hidden = true; }
+  var submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+  var submitLabel = submitBtn ? submitBtn.innerHTML : "";
+  var submitWarn = $("#submit-warn");
+  var sending = false, submitted = false;
+  var FORM_ACTION = form ? form.getAttribute("action") : "";
+  var WARN_MSG = "전송을 확인하지 못했어요. 잠시 뒤 다시 한 번 눌러 주세요. 계속 안 되면 <a href=\"mailto:s950321j@naver.com\">s950321j@naver.com</a>으로 성함·입금자명을 보내 주시면 바로 챙기겠습니다.";
+
+  function showWarn(msg) {
+    if (!submitWarn) return;
+    submitWarn.innerHTML = msg;
+    submitWarn.style.display = "block";
+  }
+  function hideWarn() {
+    if (!submitWarn) return;
+    submitWarn.style.display = "none";
+    submitWarn.innerHTML = "";
+  }
+  function resetSubmitBtn() {
+    sending = false;
+    if (!submitBtn) return;
+    submitBtn.disabled = false;
+    submitBtn.style.opacity = "";
+    submitBtn.innerHTML = submitLabel;
+  }
+  function showDone() {
+    var s = sumPrice();
+    if (submitted || !form || s <= 0) return; /* 0원이면 절대 표시하지 않는다 */
+    submitted = true;
+    hideWarn();
+    resetSubmitBtn();
+    form.style.display = "none";
+    var head = $("#form-head");
+    if (head) head.style.display = "none";
+    if (doneBox) {
+      doneBox.innerHTML = doneHTML;
+      var dt = $("#done-total");
+      if (dt) dt.textContent = s.toLocaleString("ko-KR") + "원";
+      doneBox.hidden = false;
+      doneBox.style.display = "block";
+      doneBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
   if (form) {
     form.addEventListener("submit", function (e) {
-      if (!chks.some(function (c) { return c.checked; })) {
+      if (sending || submitted) { e.preventDefault(); return; }
+      var sum = updateTotal();
+      if (!chks.some(function (c) { return c.checked; }) || sum <= 0) {
         e.preventDefault();
+        showWarn("리포트 종류를 하나 이상 골라 주세요. 합계가 0원이면 신청이 접수되지 않아요.");
         showToast("리포트 종류를 하나 이상 선택해 주세요");
+        var first = chks.length ? chks[0].closest(".fg") : null;
+        if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
-      updateTotal();
-      setTimeout(function () {
-        form.style.display = "none";
-        var head = $("#form-head");
-        if (head) head.style.display = "none";
-        if (doneBox) {
-          doneBox.style.display = "block";
-          doneBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      hideWarn();
+      sending = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = ".65";
+        submitBtn.textContent = "보내는 중…";
+      }
+      /* 실제로 구글폼까지 전송이 끝난 경우에만 접수 완료를 보여 준다 */
+      function fail() {
+        if (submitted) return;
+        resetSubmitBtn();
+        showWarn(WARN_MSG);
+      }
+      try {
+        if (window.fetch && FORM_ACTION) {
+          e.preventDefault();
+          /* 원래 폼 전송과 똑같은 형식(x-www-form-urlencoded)으로 보낸다 — 구글폼·시트 연동 그대로 */
+          var params = new URLSearchParams();
+          new FormData(form).forEach(function (v, k) { params.append(k, v); });
+          fetch(FORM_ACTION, { method: "POST", mode: "no-cors", body: params, credentials: "omit" })
+            .then(function () { showDone(); }, fail);
+        } else {
+          /* fetch를 쓸 수 없는 브라우저에서는 원래 폼 전송(숨은 iframe)으로 보낸다 */
+          setTimeout(fail, 1500);
         }
-      }, 450);
+      } catch (err) {
+        fail();
+      }
     });
   }
 
