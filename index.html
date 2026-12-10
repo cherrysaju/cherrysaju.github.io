@@ -269,6 +269,9 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
 .pay .ok{min-height:14px;font-size:10.5px;color:var(--rose);text-align:center;margin-top:7px;line-height:1.4}
 .btn-kakao{width:100%;margin-top:6px;height:44px;border-radius:12px;background:#FEE500;color:#1A1428;font-size:13px;font-weight:800;box-shadow:0 10px 22px -16px rgba(254,229,0,.9)}
 .btn-kakao svg{width:15px;height:15px}
+.btn-ktalk{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:7px;height:44px;border-radius:12px;background:rgba(254,229,0,.07);border:1px solid rgba(254,229,0,.3);color:#FFF0A8;font-size:12.5px;font-weight:700;letter-spacing:-0.02em}
+.btn-ktalk svg{width:15px;height:15px;flex:none;opacity:.95}
+.btn-ktalk:active{background:rgba(254,229,0,.13)}
 .pay-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
 .btn-toss{height:42px;border-radius:12px;background:rgba(49,130,246,.16);border:1px solid rgba(49,130,246,.42);color:#C6DDFF;font-size:11.5px;font-weight:700}
 .btn-kbank{height:42px;border-radius:12px;background:rgba(255,235,0,.1);border:1px solid rgba(255,235,0,.32);color:#FFF0A8;font-size:11.5px;font-weight:700}
@@ -396,6 +399,10 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
 .rev-empty{padding:14px;border-radius:16px;background:linear-gradient(158deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px dashed rgba(255,255,255,.16);font-size:10.5px;line-height:1.85;color:var(--ink-2);letter-spacing:-0.01em}
 .rev-cta{margin-top:11px;font-size:10px;line-height:1.7;color:var(--ink-3)}
 .rev-cta a{color:var(--rose);text-decoration:underline;text-underline-offset:2px}
+.faq-ask{margin-top:13px;text-align:center;font-size:10.5px;line-height:1.7;color:var(--ink-3)}
+.faq-ask a{color:#FFF0A8;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.done-help{margin-top:9px;text-align:center;font-size:10px;line-height:1.7;color:var(--ink-3)}
+.done-help a{color:#FFF0A8;text-decoration:underline;text-underline-offset:2px}
 .visits{margin-top:12px}
 .visits img{height:19px;opacity:.88}
 
@@ -780,7 +787,7 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
     <p class="sub">리포트를 실제로 받으신 분께만 1회용 후기 링크를 보내 드립니다. 남겨 주신 글은 확인한 뒤에만 이 자리에 올라갑니다.</p>
     <div class="rev" id="rev-list"></div>
     <p class="rev-empty" id="rev-empty">아직 공개된 후기가 없어요. 첫 리포트를 받으신 분의 후기를 기다리는 중입니다.<br>후기는 받은 분만 남길 수 있어서, 하나하나가 실제 이용 후기입니다.</p>
-    <p class="rev-cta">후기 링크를 받으셨나요? 메일의 <b>후기 남기기</b> 버튼을 눌러 주세요. 링크가 안 열리면 <a href="mailto:s950321j@naver.com">s950321j@naver.com</a> 으로 알려 주세요.</p>
+    <p class="rev-cta">후기 링크를 받으셨나요? 메일의 <b>후기 남기기</b> 버튼을 눌러 주세요. 링크가 안 열리면 <a href="mailto:s950321j@naver.com">s950321j@naver.com</a> 이나 <a href="https://open.kakao.com/me/cherrysaju" target="_blank" rel="noopener">카카오톡 오픈프로필</a>로 알려 주세요.</p>
   </section>
 
   <section class="sec order" id="order">
@@ -807,6 +814,11 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
         <button class="btn btn-kbank" type="button" id="btn-kbank">카카오뱅크 앱 열기</button>
       </div>
       <p class="pay-help" id="pay-help">토스·카카오뱅크 버튼을 누르면 <b>계좌번호가 자동으로 복사</b>되고 앱이 열려요. 앱의 송금 화면에서 신한은행 계좌로 붙여넣어 주세요. 앱이 없다면 <a href="https://toss.im" target="_blank" rel="noopener">토스 웹</a>에서 안내를 볼 수 있어요.</p>
+      <a class="btn-ktalk" href="https://open.kakao.com/me/cherrysaju" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.2-9 7.2 0 2.5 1.6 4.7 4 6l-.9 3.2c-.1.4.3.7.6.5l3.7-2.4c.5.1 1 .1 1.6.1 5 0 9-3.2 9-7.2s-4-7.4-9-7.4z"/></svg>
+        카카오톡 오픈프로필로 문의하기
+      </a>
+      <p class="pay-help" style="margin-top:8px">입금 전에 궁금한 점이 있으면 여기로 물어보셔도 돼요.</p>
     </div>
 
     <ol class="steps">
@@ -942,6 +954,7 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
           <button class="btn btn-toss" type="button" data-app="toss">토스 앱 열기</button>
           <button class="btn btn-kbank" type="button" data-app="kbank">카카오뱅크 앱 열기</button>
         </div>
+        <p class="done-help">입금했는데 확인이 안 되면 <a href="https://open.kakao.com/me/cherrysaju" target="_blank" rel="noopener">카카오톡 오픈프로필</a>로 성함·입금자명을 보내 주세요.</p>
       </div>
     </div>
   </section>
@@ -959,6 +972,7 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
       <details><summary>취소하거나 환불받을 수 있나요?</summary><div class="ans">리포트 제작을 시작하기 전에는 언제든 취소하고 전액 환불받으실 수 있습니다. 제작이 시작된 뒤에는 진행 단계에 따라 협의해 드리고, 발송이 끝난 뒤에는 디지털 콘텐츠라 환불이 어렵습니다. 다만 내용이 잘못되었거나 다른 분의 리포트가 갔다면 다시 써서 보내 드리거나 전액 환불해 드립니다. 아래 ‘개인정보·환불 안내’에 자세히 적어 두었어요.</div></details>
       <details><summary>사주를 믿어야 하나요?</summary><div class="ans">미래를 정해 두는 표가 아닙니다. 태어난 날의 기운을 상징으로 읽어, 한 해를 조금 덜 놀라고 조금 더 기다려 줄 수 있게 돕는 참고 자료입니다.</div></details>
     </div>
+    <p class="faq-ask">여기에 없는 게 궁금하면 <a href="https://open.kakao.com/me/cherrysaju" target="_blank" rel="noopener">카카오톡 오픈프로필</a>로 편하게 물어보세요.</p>
   </section>
 
   <!-- ================= 개인정보 · 환불 ================= -->
@@ -971,6 +985,7 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
       <p><b>운영</b> · 안소정 (체리사주)</p>
       <p><b>문의</b> · <a href="mailto:s950321j@naver.com">s950321j@naver.com</a></p>
       <p>메일은 24시간 안에 확인하고 답장 드립니다. 입금·환불 문의도 같은 주소로 받습니다.</p>
+      <p><b>카카오톡</b> · <a href="https://open.kakao.com/me/cherrysaju" target="_blank" rel="noopener">오픈프로필로 문의하기</a> — 급하게 물어보고 싶을 때 써 주세요.</p>
     </div>
 
     <div class="faq" style="margin-top:14px">
@@ -1001,8 +1016,8 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
   <footer class="ft">
     <a class="brand" href="#top"><b>체리사주</b></a>
     <p class="tag">2027 신년운세 · 우리 아기 · 평생 종합 · 부부 궁합<br>출산 택일 · 결혼 택일 · 반려동물 · 가족 패키지</p>
-    <div class="links"><a href="#free">무료 체험</a><a href="#reports">리포트 10종</a><a href="#preview">리포트 미리보기</a><a href="#reviews">후기</a><a href="#order">신청·입금</a><a href="#policy">개인정보·환불</a><a href="https://www.instagram.com/" target="_blank" rel="noopener">인스타그램</a></div>
-    <p class="contact">운영 안소정 · 문의 <a href="mailto:s950321j@naver.com">s950321j@naver.com</a></p>
+    <div class="links"><a href="#free">무료 체험</a><a href="#reports">리포트 10종</a><a href="#preview">리포트 미리보기</a><a href="#reviews">후기</a><a href="#order">신청·입금</a><a href="#policy">개인정보·환불</a><a href="https://open.kakao.com/me/cherrysaju" target="_blank" rel="noopener">카카오톡 문의</a><a href="https://www.instagram.com/" target="_blank" rel="noopener">인스타그램</a></div>
+    <p class="contact">운영 안소정 · 문의 <a href="mailto:s950321j@naver.com">s950321j@naver.com</a> · <a href="https://open.kakao.com/me/cherrysaju" target="_blank" rel="noopener">카카오톡 오픈프로필</a></p>
     <p class="visits"><img src="https://hits.sh/cherrysaju.github.io.svg?style=flat&label=%EB%B0%A9%EB%AC%B8&labelColor=2A2340&color=8B6CF0" alt="체리사주 방문 수" loading="lazy" onerror="this.parentNode.style.display='none'"></p>
     <p class="disc">이 리포트는 전통 명리학의 절기·간지 체계로 계산한 상징 해석이며, 의료·법률·투자에 대한 조언이 아닙니다.</p>
     <p class="cp">© 2026 CHERRY SAJU</p>
