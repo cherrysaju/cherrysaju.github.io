@@ -384,6 +384,21 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
 .toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:60;max-width:calc(100% - 40px);padding:10px 16px;border-radius:100px;background:rgba(245,242,251,.97);color:#1A1428;font-size:12px;font-weight:600;letter-spacing:-0.01em;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 12px 30px -12px rgba(0,0,0,.8);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* reviews */
+.pc-reason{margin-top:9px;font-size:10px;line-height:1.6;color:rgba(201,180,255,.92);letter-spacing:-0.01em}
+.rev{margin-top:14px;display:grid;gap:9px}
+.rev .r{padding:13px 14px;border-radius:16px;background:linear-gradient(158deg,rgba(255,255,255,.075),rgba(255,255,255,.028));border:1px solid rgba(255,255,255,.1)}
+.rev .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rev .rr{color:var(--rose);font-size:10.5px;letter-spacing:.1em}
+.rev .nm{font-size:11.5px;font-weight:600;color:rgba(245,242,251,.9)}
+.rev .tx{font-size:11.5px;line-height:1.8;color:var(--ink-2);margin-top:6px;letter-spacing:-0.01em}
+.rev .dt{font-size:9.5px;color:var(--ink-3);margin-top:7px}
+.rev-empty{padding:14px;border-radius:16px;background:linear-gradient(158deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px dashed rgba(255,255,255,.16);font-size:10.5px;line-height:1.85;color:var(--ink-2);letter-spacing:-0.01em}
+.rev-cta{margin-top:11px;font-size:10px;line-height:1.7;color:var(--ink-3)}
+.rev-cta a{color:var(--rose);text-decoration:underline;text-underline-offset:2px}
+.visits{margin-top:12px}
+.visits img{height:18px;opacity:.72}
+
 @media (min-width:760px){
   .wrap{max-width:430px}
   h1{font-size:33px}
@@ -450,6 +465,7 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
         <div class="pc-meta">최대 <b>89%</b><br>할인가</div>
       </div>
       <div class="pc-chips"><span>1:1 맞춤 코멘트</span><span>이메일 발송</span><span>A4 PDF</span></div>
+      <p class="pc-reason">지금은 오픈 기간에 후기를 받는 중이라 이 가격이에요</p>
       <button class="btn btn-main" onclick="location.hash='#order-form'">지금 신청하기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
       </button>
@@ -757,6 +773,16 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
   </section>
 
   <!-- ================= 주문 ================= -->
+  <!-- ================= 후기 ================= -->
+  <section class="sec" id="reviews">
+    <p class="kicker"><i></i>Reviews</p>
+    <h2>받아 보신 분들의<br>한 줄 후기</h2>
+    <p class="sub">리포트를 실제로 받으신 분께만 1회용 후기 링크를 보내 드립니다. 남겨 주신 글은 확인한 뒤에만 이 자리에 올라갑니다.</p>
+    <div class="rev" id="rev-list"></div>
+    <p class="rev-empty" id="rev-empty">아직 공개된 후기가 없어요. 첫 리포트를 받으신 분의 후기를 기다리는 중입니다.<br>후기는 받은 분만 남길 수 있어서, 하나하나가 실제 이용 후기입니다.</p>
+    <p class="rev-cta">후기 링크를 받으셨나요? 메일의 <b>후기 남기기</b> 버튼을 눌러 주세요. 링크가 안 열리면 <a href="mailto:s950321j@naver.com">s950321j@naver.com</a> 으로 알려 주세요.</p>
+  </section>
+
   <section class="sec order" id="order">
     <p class="kicker"><i></i>Order</p>
     <h2>세 단계면 끝납니다</h2>
@@ -793,7 +819,7 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
       <div id="form-head">
         <h3>사주 리포트 신청서</h3>
         <p class="sub">작성해 주시면 입금 확인 후 24시간 안에 PDF로 보내 드려요.</p>
-        <p class="deal-note">🎄 크리스마스 오픈 이벤트 <span>(~2026.12.25까지)</span><br>1,100원은 오픈 기념 체험 특가입니다. 아래 금액이 이벤트 할인가이고, 정가는 취소선으로 표시했습니다.</p>
+        <p class="deal-note">🎄 크리스마스 오픈 이벤트 <span>(~2026.12.25까지)</span><br>1,100원은 오픈 기념 체험 특가입니다. 오픈 기간에 후기를 받는 중이라 이 가격이고, 아래 금액이 이벤트 할인가입니다. 정가는 취소선으로 표시했습니다.</p>
       </div>
 
       <iframe name="hidden_iframe" id="hidden_iframe" style="display:none" title="제출 처리"></iframe>
@@ -942,6 +968,7 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
     <p class="sub">신청 전에 한 번만 읽어 주세요. 궁금한 점은 아래 메일로 물어보시면 됩니다.</p>
 
     <div class="pol">
+      <p><b>운영</b> · 안소정 (체리사주)</p>
       <p><b>문의</b> · <a href="mailto:s950321j@naver.com">s950321j@naver.com</a></p>
       <p>메일은 24시간 안에 확인하고 답장 드립니다. 입금·환불 문의도 같은 주소로 받습니다.</p>
     </div>
@@ -965,6 +992,8 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
       <details><summary>이런 점도 미리 알려 드려요</summary><div class="ans">
         <p>리포트는 전통 명리학의 절기·간지 계산으로 쓴 상징 해석이며, 의료·법률·투자 판단의 근거가 아닙니다.</p>
         <p>입금 확인 후 24시간 안에 PDF를 보내 드리고, 보통은 그보다 훨씬 빠릅니다. 태어난 시간을 모르시면 시주를 뺀 세 기둥으로 읽고 그 점을 리포트에 적어 드립니다.</p>
+        <p><b>후기</b> — 리포트를 보낸 분께 1회용 후기 링크를 메일로 보내 드립니다. 남기신 후기는 확인 후에만 사이트에 올라가고, 이름은 닉네임으로 표시됩니다. 올리지 않길 원하시면 메일로 알려 주세요.</p>
+        <p><b>방문 수</b> — 사이트에 몇 명이 왔는지만 세는 숫자 집계를 씁니다. 이름·IP 같은 개인 정보는 저장하지 않습니다.</p>
       </div></details>
     </div>
   </section>
@@ -972,8 +1001,9 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
   <footer class="ft">
     <a class="brand" href="#top"><b>체리사주</b></a>
     <p class="tag">2027 신년운세 · 우리 아기 · 평생 종합 · 부부 궁합<br>출산 택일 · 결혼 택일 · 반려동물 · 가족 패키지</p>
-    <div class="links"><a href="#free">무료 체험</a><a href="#reports">리포트 10종</a><a href="#preview">리포트 미리보기</a><a href="#order">신청·입금</a><a href="#policy">개인정보·환불</a><a href="https://www.instagram.com/" target="_blank" rel="noopener">인스타그램</a></div>
-    <p class="contact">문의 <a href="mailto:s950321j@naver.com">s950321j@naver.com</a></p>
+    <div class="links"><a href="#free">무료 체험</a><a href="#reports">리포트 10종</a><a href="#preview">리포트 미리보기</a><a href="#reviews">후기</a><a href="#order">신청·입금</a><a href="#policy">개인정보·환불</a><a href="https://www.instagram.com/" target="_blank" rel="noopener">인스타그램</a></div>
+    <p class="contact">운영 안소정 · 문의 <a href="mailto:s950321j@naver.com">s950321j@naver.com</a></p>
+    <p class="visits"><img src="https://hits.sh/cherrysaju.github.io.svg?style=flat&label=%EB%B0%A9%EB%AC%B8" alt="체리사주 방문 수" loading="lazy" onerror="this.parentNode.style.display='none'"></p>
     <p class="disc">이 리포트는 전통 명리학의 절기·간지 체계로 계산한 상징 해석이며, 의료·법률·투자에 대한 조언이 아닙니다.</p>
     <p class="cp">© 2026 CHERRY SAJU</p>
   </footer>
@@ -1475,6 +1505,42 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
 
   updateTotal();
   onScroll();
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var list = document.getElementById("rev-list");
+  var empty = document.getElementById("rev-empty");
+  if (!list) return;
+  fetch("reviews-list.json?v=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : { items: [] }; })
+    .then(function (data) {
+      var items = (data && data.items) || [];
+      if (!items.length) { empty.style.display = ""; return; }
+      empty.style.display = "none";
+      items.slice(0, 12).forEach(function (it) {
+        var s = Math.max(1, Math.min(5, Number(it.s) || 5));
+        var d = document.createElement("div");
+        d.className = "r";
+        var stars = "";
+        for (var i = 0; i < 5; i++) stars += i < s ? "★" : "☆";
+        d.innerHTML =
+          '<div class="top"><span class="rr">' + stars + '</span>' +
+          '<span class="nm">' + esc(it.n || "체리사주 고객") + '</span></div>' +
+          '<p class="tx">' + esc(it.t || "") + '</p>' +
+          (it.l ? '<p class="tx">' + esc(it.l) + '</p>' : "") +
+          '<p class="dt">' + esc(it.d || "") + ' · 실제 구매 후기</p>';
+        list.appendChild(d);
+      });
+    })
+    .catch(function () { if (empty) empty.style.display = ""; });
+
+  function esc(v) {
+    return String(v).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
 })();
 </script>
 </body>

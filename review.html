@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>체리사주 후기 남기기</title>
+<meta name="theme-color" content="#13101E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313101E'/%3E%3Ccircle cx='27' cy='34' r='10' fill='%23F7BFD4'/%3E%3Ccircle cx='40' cy='30' r='11' fill='%2313101E'/%3E%3Ccircle cx='45' cy='45' r='1.8' fill='%23C9B4FF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#13101E;--bg-2:#191428;--ink:#F5F2FB;--ink-2:rgba(245,242,251,.66);--ink-3:rgba(245,242,251,.44);
+  --lav:#C9B4FF;--rose:#F7BFD4;--bd:rgba(255,255,255,.11);
+  --sans:'Pretendard Variable','Pretendard',-apple-system,'Apple SD Gothic Neo',sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(120% 60% at 50% 0%,rgba(201,180,255,.16),transparent 62%),var(--bg);
+  color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;letter-spacing:-0.01em;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;min-height:100vh;
+}
+p,h1,h2,h3{margin:0}
+.wrap{max-width:520px;margin:0 auto;padding:26px 20px 60px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;letter-spacing:-0.02em;text-decoration:none;color:var(--ink)}
+.brand svg{width:22px;height:22px}
+.brand span{color:var(--ink-3);font-weight:500;font-size:12.5px}
+.card{
+  margin-top:18px;border:1px solid var(--bd);border-radius:20px;
+  background:linear-gradient(158deg,rgba(255,255,255,.11),rgba(255,255,255,.04));
+  padding:22px 20px 24px;backdrop-filter:blur(12px);
+}
+.kicker{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--lav);font-weight:700}
+.kicker i{width:5px;height:5px;border-radius:50%;background:var(--rose);display:inline-block}
+h1{font-size:22px;line-height:1.4;letter-spacing:-0.03em;margin:10px 0 6px;font-weight:800}
+.lead{color:var(--ink-2);font-size:13.5px;line-height:1.65}
+.field{margin-top:20px}
+label.lbl{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:7px}
+label.lbl em{font-style:normal;color:var(--ink-3);font-weight:500;font-size:11.5px;margin-left:4px}
+input[type=text],textarea{
+  width:100%;border:1px solid var(--bd);background:rgba(0,0,0,.24);color:var(--ink);
+  border-radius:13px;padding:13px 14px;font-family:inherit;font-size:15px;line-height:1.5;outline:none;
+  transition:border-color .15s;
+}
+input[type=text]:focus,textarea:focus{border-color:rgba(201,180,255,.55)}
+textarea{resize:vertical;min-height:70px}
+.stars{display:flex;gap:6px}
+.stars button{
+  background:none;border:0;padding:2px 2px 0;cursor:pointer;font-size:30px;line-height:1;
+  color:rgba(255,255,255,.18);transition:transform .12s,color .12s;
+}
+.stars button.on{color:var(--rose)}
+.stars button:active{transform:scale(.92)}
+.star-note{font-size:12px;color:var(--ink-3);margin-top:6px;min-height:16px}
+.btn{
+  width:100%;margin-top:24px;border:0;border-radius:14px;padding:15px 16px;
+  font-family:inherit;font-size:15.5px;font-weight:800;letter-spacing:-0.02em;cursor:pointer;
+  background:linear-gradient(120deg,#F7BFD4,#C9B4FF);color:#1A1330;
+  box-shadow:0 10px 26px rgba(201,180,255,.22);
+}
+.btn:disabled{opacity:.55;box-shadow:none;cursor:default}
+.hint{font-size:11.5px;color:var(--ink-3);margin-top:10px;text-align:center;line-height:1.55}
+.state{text-align:center;padding:8px 2px 4px}
+.state .ico{font-size:34px;line-height:1;margin-bottom:12px}
+.state h2{font-size:18px;font-weight:800;letter-spacing:-0.02em;margin-bottom:8px}
+.state p{color:var(--ink-2);font-size:13.5px;line-height:1.7}
+.state a{color:var(--lav)}
+.foot{margin-top:26px;text-align:center;font-size:11.5px;color:var(--ink-3);line-height:1.8}
+.foot a{color:var(--ink-3)}
+.hidden{display:none!important}
+.err{color:#FFB4B4;font-size:12.5px;margin-top:8px;min-height:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="https://cherrysaju.github.io/">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#191428"/><circle cx="27" cy="34" r="10" fill="#F7BFD4"/><circle cx="40" cy="30" r="11" fill="#191428"/><circle cx="45" cy="45" r="1.8" fill="#C9B4FF"/><circle cx="20" cy="18" r="1.4" fill="#C9B4FF"/></svg>
+    체리사주 <span>CHERRY SAJU</span>
+  </a>
+
+  <!-- 1) 토큰 없음 -->
+  <section class="card state hidden" id="s-nolink">
+    <div class="ico">🍒</div>
+    <h2>후기 링크가 없어요</h2>
+    <p>후기 창은 리포트를 받으신 분께 메일로 보내 드린 <b>1회용 링크</b>로만 열립니다.<br>
+    메일에서 ‘후기 남기기’ 버튼을 눌러 주세요.</p>
+  </section>
+
+  <!-- 2) 유효하지 않은 토큰 -->
+  <section class="card state hidden" id="s-invalid">
+    <div class="ico">🔒</div>
+    <h2>링크를 확인해 주세요</h2>
+    <p>이 주소로는 후기 창이 열리지 않아요. 메일에 있는 링크를 그대로 눌러 주시거나,<br>
+    <a href="mailto:s950321j@naver.com">s950321j@naver.com</a> 으로 알려 주시면 새 링크를 보내 드릴게요.</p>
+  </section>
+
+  <!-- 3) 이미 사용 -->
+  <section class="card state hidden" id="s-used">
+    <div class="ico">💛</div>
+    <h2>이미 후기를 남기셨어요</h2>
+    <p>링크 하나로는 한 번만 남길 수 있어요.<br>
+    남겨 주신 글은 확인한 뒤 사이트에 올려 드립니다. 고마워요!</p>
+  </section>
+
+  <!-- 4) 완료 -->
+  <section class="card state hidden" id="s-done">
+    <div class="ico">🍒</div>
+    <h2>후기 고마워요!</h2>
+    <p>남겨 주신 글은 확인한 뒤 사이트에 올려 드려요.<br>
+    올리기 전까지는 아무도 볼 수 없으니 마음 편히 쓰셔도 됩니다.</p>
+    <p style="margin-top:14px"><a href="https://cherrysaju.github.io/">체리사주 구경하기 →</a></p>
+  </section>
+
+  <!-- 5) 작성 폼 -->
+  <section class="card hidden" id="s-form">
+    <p class="kicker"><i></i>Review</p>
+    <h1>오늘은 어떠셨어요?</h1>
+    <p class="lead">별점과 한 줄만 남겨 주시면 30초면 끝나요. 길게 쓰고 싶으시면 아래 칸에 더 적어 주세요.</p>
+
+    <div class="field">
+      <label class="lbl">닉네임 <em>사이트에 이 이름으로 올라가요</em></label>
+      <input type="text" id="nick" maxlength="20" placeholder="예: 예슬">
+    </div>
+
+    <div class="field">
+      <label class="lbl">별점</label>
+      <div class="stars" id="stars" role="radiogroup" aria-label="별점"></div>
+      <p class="star-note" id="starNote">별을 눌러 주세요</p>
+    </div>
+
+    <div class="field">
+      <label class="lbl">한 줄 후기 <em>필수 · 10자 이상</em></label>
+      <input type="text" id="short" maxlength="70" placeholder="예: 신년운세가 생각보다 구체적이라 놀랐어요">
+    </div>
+
+    <div class="field">
+      <label class="lbl">더 남기고 싶은 이야기 <em>선택</em></label>
+      <textarea id="long" maxlength="500" placeholder="좋았던 점, 아쉬웠던 점 편하게 적어 주세요"></textarea>
+    </div>
+
+    <p class="err" id="err"></p>
+    <button class="btn" id="submit" type="button">후기 남기기</button>
+    <p class="hint">남겨 주신 글은 확인 후 사이트에 올라가고, 올리기 전에는 공개되지 않아요.<br>이 링크는 한 번만 쓸 수 있습니다.</p>
+  </section>
+
+  <p class="foot">운영 안소정 · 문의 <a href="mailto:s950321j@naver.com">s950321j@naver.com</a></p>
+</div>
+
+<iframe name="review_sink" id="review_sink" style="display:none" title="제출"></iframe>
+<form id="sink_form" class="hidden" method="POST" target="review_sink"
+      action="https://docs.google.com/forms/d/e/1FAIpQLScMYwwEWmfcC0s_V-y8N3M1YgCayci0B8WtIgbAYdBJgzCN8Q/formResponse">
+  <input type="hidden" name="entry.1016574483" id="f_token">
+  <input type="hidden" name="entry.758451942" id="f_nick">
+  <input type="hidden" name="entry.418774940" id="f_star">
+  <input type="hidden" name="entry.1206397597" id="f_short">
+  <input type="hidden" name="entry.15410084" id="f_long">
+</form>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var state = { hash: "", nick: "", star: 0, submitting: false };
+
+  var show = function (id) {
+    ["s-nolink", "s-invalid", "s-used", "s-done", "s-form"].forEach(function (k) {
+      $("#" + k).classList.toggle("hidden", k !== id);
+    });
+    window.scrollTo(0, 0);
+  };
+
+  function sha256hex(str) {
+    var enc = new TextEncoder().encode(str);
+    return crypto.subtle.digest("SHA-256", enc).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    });
+  }
+
+  function loadJson(path) {
+    return fetch(path + "?v=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("load"); return r.json(); })
+      .catch(function () { return { items: [] }; });
+  }
+
+  var params = new URLSearchParams(location.search);
+  var token = (params.get("t") || "").trim();
+  var nickParam = (params.get("n") || "").trim();
+
+  if (!token) { show("s-nolink"); return; }
+
+  var starLabels = { 1: "아쉬워요", 2: "그저 그래요", 3: "괜찮아요", 4: "좋았어요", 5: "정말 좋았어요" };
+
+  // 별점 UI
+  var starsEl = $("#stars");
+  for (var i = 1; i <= 5; i++) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "★";
+    b.setAttribute("data-v", i);
+    b.setAttribute("aria-label", i + "점");
+    b.addEventListener("click", function (e) {
+      var v = Number(e.currentTarget.getAttribute("data-v"));
+      state.star = v;
+      Array.prototype.forEach.call(starsEl.children, function (el) {
+        el.classList.toggle("on", Number(el.getAttribute("data-v")) <= v);
+      });
+      $("#starNote").textContent = starLabels[v];
+    });
+    starsEl.appendChild(b);
+  }
+
+  if (nickParam) {
+    $("#nick").value = nickParam;
+    state.nick = nickParam;
+  }
+
+  Promise.all([sha256hex(token), loadJson("reviews-tokens.json"), loadJson("reviews-used.json")])
+    .then(function (res) {
+      var hash = res[0], tokens = res[1].items || [], used = res[2].items || [];
+      state.hash = hash;
+      var known = tokens.some(function (x) { return x.h === hash; });
+      var spent = used.some(function (x) { return x === hash || (x && x.h === hash); });
+      var localSpent = false;
+      try { localSpent = localStorage.getItem("cherry_review_" + hash) === "1"; } catch (e) {}
+
+      if (!known) { show("s-invalid"); return; }
+      if (spent || localSpent) { show("s-used"); return; }
+      show("s-form");
+    })
+    .catch(function () { show("s-invalid"); });
+
+  $("#submit").addEventListener("click", function () {
+    if (state.submitting) return;
+    var nick = $("#nick").value.replace(/\s+/g, " ").trim();
+    var shortTxt = $("#short").value.replace(/\s+/g, " ").trim();
+    var longTxt = $("#long").value.trim();
+    var err = $("#err");
+    err.textContent = "";
+
+    if (nick.length < 1) { err.textContent = "닉네임을 적어 주세요."; return; }
+    if (!state.star) { err.textContent = "별점을 눌러 주세요."; return; }
+    if (shortTxt.length < 10) { err.textContent = "한 줄 후기를 10자 이상 적어 주세요."; return; }
+
+    state.submitting = true;
+    $("#submit").disabled = true;
+    $("#submit").textContent = "보내는 중…";
+
+    $("#f_token").value = state.hash;
+    $("#f_nick").value = nick;
+    $("#f_star").value = String(state.star);
+    $("#f_short").value = shortTxt;
+    $("#f_long").value = longTxt;
+    $("#sink_form").submit();
+
+    try { localStorage.setItem("cherry_review_" + state.hash, "1"); } catch (e) {}
+    setTimeout(function () { show("s-done"); }, 700);
+  });
+})();
+</script>
+</body>
+</html>
