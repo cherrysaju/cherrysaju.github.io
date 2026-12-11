@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /review.html
+Disallow: /reviews-tokens.json
+Disallow: /reviews-used.json
+
+Sitemap: https://cherrysaju.github.io/sitemap.xml
