@@ -69,6 +69,13 @@ textarea{resize:vertical;min-height:70px}
 .state a{color:var(--lav)}
 .foot{margin-top:26px;text-align:center;font-size:11.5px;color:var(--ink-3);line-height:1.8}
 .foot a{color:var(--ink-3)}
+.notice{border:1px solid rgba(247,191,212,.34);background:rgba(247,191,212,.09);border-radius:14px;padding:13px 14px;margin-top:18px;font-size:13px;line-height:1.65;color:var(--ink)}
+.notice b{color:var(--rose)}
+.check{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--bd);background:rgba(0,0,0,.2);border-radius:13px;padding:12px 13px;margin-top:8px;cursor:pointer;font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+.check input{-webkit-appearance:none;appearance:none;width:19px;height:19px;flex:0 0 19px;margin:1px 0 0;border:1.5px solid rgba(201,180,255,.5);border-radius:6px;background:rgba(0,0,0,.3);position:relative;cursor:pointer}
+.check input:checked{background:linear-gradient(120deg,#F7BFD4,#C9B4FF);border-color:transparent}
+.check input:checked::after{content:"";position:absolute;left:6.5px;top:2.5px;width:4.5px;height:9.5px;border:solid #1A1330;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.check b{color:var(--ink);font-weight:700}
 .hidden{display:none!important}
 .err{color:#FFB4B4;font-size:12.5px;margin-top:8px;min-height:16px}
 </style>
@@ -108,7 +115,7 @@ textarea{resize:vertical;min-height:70px}
   <section class="card state hidden" id="s-done">
     <div class="ico">🍒</div>
     <h2>후기 고마워요!</h2>
-    <p>남겨 주신 글은 확인한 뒤 사이트에 올려 드려요.<br>
+    <p>남겨 주신 글은 고치지 않고 그대로 사이트·블로그에 올려요.<br>
     올리기 전까지는 아무도 볼 수 없으니 마음 편히 쓰셔도 됩니다.</p>
     <p style="margin-top:14px"><a href="https://cherrysaju.github.io/">체리사주 구경하기 →</a></p>
   </section>
@@ -119,9 +126,26 @@ textarea{resize:vertical;min-height:70px}
     <h1>오늘은 어떠셨어요?</h1>
     <p class="lead">별점과 한 줄만 남겨 주시면 30초면 끝나요. 길게 쓰고 싶으시면 아래 칸에 더 적어 주세요.</p>
 
+    <div class="notice">
+      <b>수정 없이 그대로 올리겠습니다.</b><br>
+      받은 후기는 고치지 않고 사이트와 블로그에 그대로 올려요. 부담되시면 안 보내셔도 됩니다.<br>
+      금액은 공개하지 않습니다.
+    </div>
+
     <div class="field">
-      <label class="lbl">닉네임 <em>사이트에 이 이름으로 올라가요</em></label>
+      <label class="lbl">닉네임 <em>후기에 보일 이름</em></label>
       <input type="text" id="nick" maxlength="20" placeholder="예: 예슬">
+    </div>
+
+    <div class="field">
+      <label class="lbl">게시 동의 <em>필수</em></label>
+      <label class="check"><input type="checkbox" id="agree"><span><b>사이트·블로그 게시에 동의합니다</b><br>남긴 후기를 체리사주 사이트와 블로그에 올리는 데 동의해요.</span></label>
+    </div>
+
+    <div class="field">
+      <label class="lbl">이름 표기 <em>둘 중 하나</em></label>
+      <label class="check"><input type="checkbox" id="name_anon" checked><span><b>익명으로 올리기</b><br>닉네임만 보이고 이름은 표시하지 않아요.</span></label>
+      <label class="check"><input type="checkbox" id="name_sur"><span><b>성만 표시 (예: 김○○)</b><br>성을 빼고는 가려서 올려요.</span></label>
     </div>
 
     <div class="field">
@@ -142,7 +166,7 @@ textarea{resize:vertical;min-height:70px}
 
     <p class="err" id="err"></p>
     <button class="btn" id="submit" type="button">후기 남기기</button>
-    <p class="hint">남겨 주신 글은 확인 후 사이트에 올라가고, 올리기 전에는 공개되지 않아요.<br>이 링크는 한 번만 쓸 수 있습니다.</p>
+    <p class="hint">남겨 주신 글은 고치지 않고 그대로 사이트·블로그에 올려요. 올리기 전에는 아무도 볼 수 없어요.<br>이 링크는 한 번만 쓸 수 있습니다.</p>
   </section>
 
   <p class="foot">운영 안소정 · 문의 <a href="mailto:s950321j@naver.com">s950321j@naver.com</a></p>
@@ -218,6 +242,11 @@ textarea{resize:vertical;min-height:70px}
     state.nick = nickParam;
   }
 
+  // 이름 표기: 둘 중 하나만 선택 (기본 익명)
+  var anonEl = $("#name_anon"), surEl = $("#name_sur");
+  anonEl.addEventListener("change", function () { if (anonEl.checked) surEl.checked = false; if (!anonEl.checked && !surEl.checked) anonEl.checked = true; });
+  surEl.addEventListener("change", function () { if (surEl.checked) anonEl.checked = false; if (!anonEl.checked && !surEl.checked) anonEl.checked = true; });
+
   Promise.all([sha256hex(token), loadJson("reviews-tokens.json"), loadJson("reviews-used.json")])
     .then(function (res) {
       var hash = res[0], tokens = res[1].items || [], used = res[2].items || [];
@@ -244,6 +273,9 @@ textarea{resize:vertical;min-height:70px}
     if (nick.length < 1) { err.textContent = "닉네임을 적어 주세요."; return; }
     if (!state.star) { err.textContent = "별점을 눌러 주세요."; return; }
     if (shortTxt.length < 10) { err.textContent = "한 줄 후기를 10자 이상 적어 주세요."; return; }
+    if (!$("#agree").checked) { err.textContent = "게시 동의에 체크해 주세요. (사이트·블로그 게시)"; return; }
+
+    var nameMode = surEl.checked ? "성만 표시(예: 김○○)" : "익명";
 
     state.submitting = true;
     $("#submit").disabled = true;
@@ -253,7 +285,7 @@ textarea{resize:vertical;min-height:70px}
     $("#f_nick").value = nick;
     $("#f_star").value = String(state.star);
     $("#f_short").value = shortTxt;
-    $("#f_long").value = longTxt;
+    $("#f_long").value = (longTxt ? longTxt + "\n\n" : "") + "[후기 공개 설정] 게시 동의: 예 / 이름 표기: " + nameMode + " / 금액 비공개";
     $("#sink_form").submit();
 
     try { localStorage.setItem("cherry_review_" + state.hash, "1"); } catch (e) {}
