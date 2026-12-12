@@ -947,5 +947,20 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
   window.addEventListener("scroll", onScroll, { passive: true });
 })();
 </script>
+<script>
+(function(){
+  try{
+    var p=new URLSearchParams(location.search);
+    var c=(p.get('utm_campaign')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'');
+    if(!c) return;
+    var s=(p.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'');
+    var k=(s?s+'-':'')+c;
+    var i=new Image(1,1); i.style.display='none';
+    i.src='https://hits.sh/'+location.host+'/'+k+'.svg?label='+encodeURIComponent(k);
+    i.onload=function(){i.remove();};
+    document.body.appendChild(i);
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
