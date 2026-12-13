@@ -224,6 +224,15 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
 .res-cta{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;height:38px;margin-top:12px;border-radius:10px;font-size:11.5px;font-weight:700;letter-spacing:-0.01em;color:#181226;background:linear-gradient(100deg,#EADDFF,#F9CFDE);box-shadow:0 8px 18px -12px rgba(247,198,216,.9)}
 .res-cta svg{width:12px;height:12px}
 .free-cta{margin-top:16px;height:46px;font-size:12.5px}
+.free-diff{margin-top:16px;padding:13px;border-radius:14px;background:linear-gradient(158deg,rgba(201,180,255,.11),rgba(247,191,212,.05));border:1px solid rgba(201,180,255,.24)}
+.free-diff p{font-size:10.5px;line-height:1.7;color:var(--ink-2);letter-spacing:-0.01em}
+.free-diff p+p{margin-top:5px}
+.free-diff b{color:#fff;font-weight:700}
+.free-diff .lnk{display:flex;gap:6px;margin-top:10px}
+.free-diff .lnk a{flex:1;display:flex;align-items:center;justify-content:center;height:33px;border-radius:9px;font-size:10.5px;font-weight:700;letter-spacing:-0.02em;color:#181226;background:linear-gradient(100deg,#EADDFF,#F9CFDE)}
+.free-diff .lnk a+a{background:rgba(255,255,255,.08);color:#F5F2FB;border:1px solid rgba(255,255,255,.18)}
+.r-note{margin-top:9px;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);font-size:9.5px;line-height:1.7;color:var(--ink-3);letter-spacing:-0.01em}
+.r-note b{color:var(--lav);font-weight:700}
 
 /* report cards */
 .reps{margin-top:16px;display:flex;flex-direction:column;gap:8px}
@@ -400,6 +409,12 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
 .rev .nm{font-size:11.5px;font-weight:600;color:rgba(245,242,251,.9)}
 .rev .tx{font-size:11.5px;line-height:1.8;color:var(--ink-2);margin-top:6px;letter-spacing:-0.01em}
 .rev .dt{font-size:9.5px;color:var(--ink-3);margin-top:7px}
+.rev .meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:7px}
+.rev .tag{font-size:8.5px;padding:2px 7px;border-radius:100px;background:rgba(201,180,255,.14);border:1px solid rgba(201,180,255,.26);color:#DCCBFF;font-weight:600;letter-spacing:-0.01em}
+.rev .qt{font-size:9px;color:var(--ink-3);letter-spacing:-0.01em}
+.rev .rp{margin-top:10px;padding:9px 11px;border-left:2px solid rgba(247,191,212,.65);background:rgba(247,191,212,.06);border-radius:0 10px 10px 0}
+.rev .rp b{display:block;font-size:9px;color:var(--rose);font-weight:700;letter-spacing:.02em;margin-bottom:4px}
+.rev .rp span{display:block;font-size:10.5px;line-height:1.75;color:var(--ink-2);letter-spacing:-0.01em}
 .rev-empty{padding:14px;border-radius:16px;background:linear-gradient(158deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px dashed rgba(255,255,255,.16);font-size:10.5px;line-height:1.85;color:var(--ink-2);letter-spacing:-0.01em}
 .rev-cta{margin-top:11px;font-size:10px;line-height:1.7;color:var(--ink-3)}
 .rev-cta a{color:var(--rose);text-decoration:underline;text-underline-offset:2px}
@@ -558,6 +573,12 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
         </div>
         <div class="res" id="l_out"></div>
       </div>
+    </div>
+
+    <div class="free-diff">
+      <p><b>무료 체험</b>은 띠와 오늘 날짜로 보는 한 줄 요약이에요.</p>
+      <p><b>1,100원 PDF 리포트</b>는 A4 9~11쪽으로 원국(여덟 글자)·대운·열두 달 흐름·1:1 질문 답변까지 담겨요.</p>
+      <p class="lnk"><a href="newyear/">9쪽 리포트 자세히 보기</a><a href="#order">1,100원으로 신청하기</a></p>
     </div>
 
     <button class="btn btn-main free-cta" data-pick="2027 신년운세 (9쪽) · 1,100원">내 사주 1,100원으로 풀버전 보기
@@ -789,8 +810,8 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
   <!-- ================= 후기 ================= -->
   <section class="sec" id="reviews">
     <p class="kicker"><i></i>Reviews</p>
-    <h2>받아 보신 분들의<br>한 줄 후기</h2>
-    <p class="sub">리포트를 실제로 받으신 분께만 1회용 후기 링크를 보내 드립니다. 남겨 주신 글은 확인한 뒤에만 이 자리에 올라갑니다.</p>
+    <h2>받아 보신 분들의<br>진짜 후기</h2>
+    <p class="sub">리포트를 실제로 받으신 분이 남긴 글 그대로입니다. 스레드·인스타그램에 먼저 남겨 주신 후기도 동의를 받아 이 자리에 옮겼어요. 새로 남겨 주신 글은 확인한 뒤에만 올라갑니다.</p>
     <div class="rev" id="rev-list"></div>
     <p class="rev-empty" id="rev-empty">아직 공개된 후기가 없어요. 첫 리포트를 받으신 분의 후기를 기다리는 중입니다.<br>후기는 받은 분만 남길 수 있어서, 하나하나가 실제 이용 후기입니다.</p>
     <p class="rev-cta">후기 링크를 받으셨나요? 메일의 <b>후기 남기기</b> 버튼을 눌러 주세요. 링크가 안 열리면 <a href="mailto:s950321j@naver.com">s950321j@naver.com</a> 이나 <a href="https://open.kakao.com/me/cherrysaju" target="_blank" rel="noopener">카카오톡 오픈프로필</a>로 알려 주세요.</p>
@@ -1138,6 +1159,7 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
     el.innerHTML = '<span class="r-badge gold">' + dateStr + " · " + year + "년생 " + z.e + " " + z.k + "띠</span>" +
       '<p class="r-title">오늘의 기운 ' + energy + "%</p>" +
       '<div class="score-wrap"><div class="score-bar"><i style="width:' + energy + '%"></i></div><span class="score-num">' + energy + "</span></div>" +
+      '<p class="r-note"><b>이 %는</b> 태어난 띠와 오늘 날짜로 계산한 오늘의 에너지 지수예요(42~88%). 같은 띠·같은 날이면 같은 값이 나오고, 원국·일진의 오행 배합까지 넣은 수치는 아니라서 그건 1,100원 리포트에서 자세히 봅니다.</p>' +
       '<p class="r-line"><b>오늘은</b><span>' + mood + "</span></p>" +
       '<p class="r-line"><b>행운 컬러</b><span>' + color + "</span></p>" +
       '<p class="r-line"><b>조언</b><span>' + tip + "</span></p>" + ctaBtn();
@@ -1549,9 +1571,11 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
         d.innerHTML =
           '<div class="top"><span class="rr">' + stars + '</span>' +
           '<span class="nm">' + esc(it.n || "체리사주 고객") + '</span></div>' +
+          ((it.p || it.c) ? '<div class="meta">' + (it.p ? '<span class="tag">' + esc(it.p) + '</span>' : '') + (it.c ? '<span class="qt">' + esc(it.c) + '</span>' : '') + '</div>' : '') +
           '<p class="tx">' + esc(it.t || "") + '</p>' +
           (it.l ? '<p class="tx">' + esc(it.l) + '</p>' : "") +
-          '<p class="dt">' + esc(it.d || "") + ' · 실제 구매 후기</p>';
+          '<p class="dt">' + esc(it.d || "") + ' · 실제 구매 후기</p>' +
+          (it.rp ? '<div class="rp"><b>🍒 소정 답글</b><span>' + esc(it.rp) + '</span></div>' : '');
         list.appendChild(d);
       });
     })
