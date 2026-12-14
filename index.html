@@ -233,6 +233,18 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
 .free-diff .lnk a+a{background:rgba(255,255,255,.08);color:#F5F2FB;border:1px solid rgba(255,255,255,.18)}
 .r-note{margin-top:9px;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);font-size:9.5px;line-height:1.7;color:var(--ink-3);letter-spacing:-0.01em}
 .r-note b{color:var(--lav);font-weight:700}
+/* today's energy gauge (42~88 range, min/max ticks + state label) */
+.g-hd{display:flex;align-items:center;gap:6px;margin-top:7px}
+.g-hd .r-title{margin-top:0}
+.g-state{flex:none;display:inline-flex;align-items:center;font-size:9px;font-weight:700;letter-spacing:-0.01em;line-height:1.4;padding:2px 7px;border-radius:100px;border:1px solid transparent}
+.g-state.low{color:#DCCBFF;background:rgba(201,180,255,.15);border-color:rgba(201,180,255,.36)}
+.g-state.mid{color:#FFDBE7;background:rgba(247,191,212,.14);border-color:rgba(247,191,212,.34)}
+.g-state.high{color:#1A1428;background:linear-gradient(100deg,#F2DFB2,#F7BFD4);border-color:rgba(255,255,255,.28)}
+.gauge{margin-top:8px}
+.g-bar{position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.09)}
+.g-fill{position:absolute;left:0;top:0;height:100%;border-radius:3px;background:linear-gradient(90deg,#C9B4FF,#F7BFD4)}
+.g-tick{position:absolute;top:-2px;width:1px;height:10px;background:rgba(255,255,255,.22);border-radius:1px}
+.g-scale{display:flex;align-items:center;justify-content:space-between;margin-top:5px;font-size:8.5px;font-weight:600;letter-spacing:-0.01em;color:rgba(245,242,251,.4)}
 
 /* report cards */
 .reps{margin-top:16px;display:flex;flex-direction:column;gap:8px}
@@ -1155,10 +1167,18 @@ h2{font-size:21px;font-weight:800;letter-spacing:-0.04em;line-height:1.45;margin
     var tip = DAILY.tip[(h >> 5) % DAILY.tip.length];
     var energy = 42 + (h % 47);
     var dateStr = now.getFullYear() + "년 " + (now.getMonth() + 1) + "월 " + now.getDate() + "일";
+    var st = energy <= 57 ? ["차분", "low"] : (energy <= 73 ? ["무난", "mid"] : ["좋음", "high"]);
+    var pos = Math.round((energy - 42) / 46 * 1000) / 10;
+    if (pos < 7) pos = 7;
     el.className = "res show";
     el.innerHTML = '<span class="r-badge gold">' + dateStr + " · " + year + "년생 " + z.e + " " + z.k + "띠</span>" +
-      '<p class="r-title">오늘의 기운 ' + energy + "%</p>" +
-      '<div class="score-wrap"><div class="score-bar"><i style="width:' + energy + '%"></i></div><span class="score-num">' + energy + "</span></div>" +
+      '<div class="g-hd"><p class="r-title">오늘의 기운 ' + energy + "%</p><span class=\"g-state " + st[1] + "\">" + st[0] + "</span></div>" +
+      '<div class="gauge"><div class="g-bar">' +
+        '<span class="g-fill" style="width:' + pos + '%"></span>' +
+        '<span class="g-tick" style="left:33.3%"></span>' +
+        '<span class="g-tick" style="left:66.6%"></span>' +
+      '</div>' +
+      '<div class="g-scale"><span>최저 42%</span><span>최고 88%</span></div></div>' +
       '<p class="r-note"><b>이 숫자는</b> 태어난 띠와 오늘 날짜로 계산한 오늘의 에너지 지수예요(42~88%). 같은 띠·같은 날이면 같은 값이 나오고, 원국·일진의 오행 배합까지 넣은 수치는 아니라서 그건 1,100원 리포트에서 자세히 봅니다.</p>' +
       '<p class="r-line"><b>오늘은</b><span>' + mood + "</span></p>" +
       '<p class="r-line"><b>행운 컬러</b><span>' + color + "</span></p>" +
